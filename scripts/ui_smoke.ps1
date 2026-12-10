@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   DEV ONLY: build an asInvoker UI-test build and dump the WPF text/screenshots.
 

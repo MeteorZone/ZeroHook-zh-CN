@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "notes": "Code-level patches for the Chinese build. Anchors are exact-once; upstream changes fail the build so they get reviewed.",
+ "patches": [
+  {
+   "name": "relative-time-zh",
+   "old": "function Format-RelativeTime {\n    param([DateTime]$Time)\n    $span = (Get-Date) - $Time\n    if ($span.TotalMinutes -lt 1) { return \"just now\" }\n    if ($span.TotalMinutes -lt 60) { return \"$([int]$span.TotalMinutes) min ago\" }\n    if ($span.TotalHours -lt 24) { return \"$([int]$span.TotalHours) h ago\" }\n    if ($span.TotalDays -lt 2) { return \"yesterday\" }\n    return \"$([int]$span.TotalDays) days ago\"\n}\n",
+   "new": "function Format-RelativeTime {\n    param([DateTime]$Time)\n    $span = (Get-Date) - $Time\n    if ($span.TotalMinutes -lt 1) { return \"刚刚\" }\n    if ($span.TotalMinutes -lt 60) { return \"$([int]$span.TotalMinutes) 分钟前\" }\n    if ($span.TotalHours -lt 24) { return \"$([int]$span.TotalHours) 小时前\" }\n    if ($span.TotalDays -lt 2) { return \"昨天\" }\n    return \"$([int]$span.TotalDays) 天前\"\n}\n"
+  },
+  {
+   "name": "run-duration-zh",
+   "old": "function Format-RunDuration {\n    param([TimeSpan]$Span)\n    $unit = { param([int]$count, [string]$word) \"$count $word$(if ($count -ne 1) { 's' })\" }\n    if ($Span.TotalSeconds -lt 1) { return \"less than a second\" }\n    if ($Span.TotalSeconds -lt 60) { return (& $unit ([int][Math]::Floor($Span.TotalSeconds)) \"second\") }\n    if ($Span.TotalMinutes -lt 60) { return (& $unit ([int][Math]::Floor($Span.TotalMinutes)) \"minute\") }\n    if ($Span.TotalHours -lt 24) {\n        $text = & $unit ([int][Math]::Floor($Span.TotalHours)) \"hour\"\n        if ($Span.Minutes -gt 0) { $text += \" \" + (& $unit $Span.Minutes \"minute\") }\n        return $text\n    }\n    $text = & $unit ([int][Math]::Floor($Span.TotalDays)) \"day\"\n    if ($Span.Hours -gt 0) { $text += \" \" + (& $unit $Span.Hours \"hour\") }\n    return $text\n}\n",
+   "new": "function Format-RunDuration {\n    param([TimeSpan]$Span)\n    if ($Span.TotalSeconds -lt 1) { return \"不到一秒\" }\n    if ($Span.TotalSeconds -lt 60) { return \"$([int][Math]::Floor($Span.TotalSeconds)) 秒\" }\n    if ($Span.TotalMinutes -lt 60) { return \"$([int][Math]::Floor($Span.TotalMinutes)) 分钟\" }\n    if ($Span.TotalHours -lt 24) {\n        $text = \"$([int][Math]::Floor($Span.TotalHours)) 小时\"\n        if ($Span.Minutes -gt 0) { $text += \" \" + \"$($Span.Minutes) 分钟\" }\n        return $text\n    }\n    $text = \"$([int][Math]::Floor($Span.TotalDays)) 天\"\n    if ($Span.Hours -gt 0) { $text += \" \" + \"$($Span.Hours) 小时\" }\n    return $text\n}\n"
+  },
+  {
+   "name": "windows-errors-kind-label-zh",
+   "old": "    $kindLabel = {\n        param([string]$Kind, [int]$Count)\n        $label = switch ($Kind) { \"Crash\" { \"crash\" } \"Hang\" { \"freeze\" } \"DotNet\" { \".NET crash\" } \"GpuReset\" { \"GPU driver reset\" } \"GpuError\" { \"GPU driver error\" } \"BlueScreen\" { \"blue screen\" } \"Restart\" { \"bad shutdown\" } \"Service\" { \"service error\" } \"LowMemory\" { \"low memory warning\" } \"Disk\" { \"disk error\" } \"CpuLimit\" { \"CPU slowdown\" } default { \"hardware error\" } }\n        if ($Count -ne 1) { $label = if ($label.EndsWith(\"crash\")) { \"$($label)es\" } else { \"$($label)s\" } }\n        \"$Count $label\"\n    }\n",
+   "new": "    $kindLabel = {\n        param([string]$Kind, [int]$Count)\n        $label = switch ($Kind) { \"Crash\" { \"崩溃\" } \"Hang\" { \"卡死\" } \"DotNet\" { \".NET 崩溃\" } \"GpuReset\" { \"GPU 驱动重置\" } \"GpuError\" { \"GPU 驱动错误\" } \"BlueScreen\" { \"蓝屏\" } \"Restart\" { \"异常关机\" } \"Service\" { \"服务错误\" } \"LowMemory\" { \"内存不足警告\" } \"Disk\" { \"磁盘错误\" } \"CpuLimit\" { \"CPU 降速\" } default { \"硬件错误\" } }\n        \"$Count 次$label\"\n    }\n"
+  },
+  {
+   "name": "pc-health-status-zh",
+   "old": "    $addCard = {\n        param([string]$Title, [string]$Status, [string]$Level, [string]$Summary, [string]$Tip)\n        # Level: Good, Warn, Info, Unknown\n",
+   "new": "    $addCard = {\n        param([string]$Title, [string]$Status, [string]$Level, [string]$Summary, [string]$Tip)\n        # Level: Good, Warn, Info, Unknown\n        $statusZh = @{ 'On' = '开启'; 'Off' = '关闭'; 'Good' = '良好'; 'Warn' = '警告'; 'Info' = '信息'; 'Enabled' = '已启用'; 'Disabled' = '已禁用'; 'Clean' = '干净'; 'Normal' = '正常'; 'Active' = '活动'; 'Unknown' = '未知'; 'Ready' = '就绪'; 'Not supported' = '不支持'; 'Default / Not set' = '默认/未设置'; 'Power saver' = '节能'; 'Sleep features on' = '睡眠功能已开启' }\n        if ($statusZh.ContainsKey($Status)) { $Status = $statusZh[$Status] }\n"
+  }
+ ]
+}

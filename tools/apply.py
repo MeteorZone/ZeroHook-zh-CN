@@ -191,6 +191,7 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--report', default=None)
     ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--patches', default='translations/zh-CN.patches.json')
     args = ap.parse_args()
 
     src = open(args.source, encoding='utf-8-sig').read()
@@ -229,7 +230,13 @@ def main():
         e = by_en.get(en)
         if not e or not is_quoted(r):
             continue
+        match = e.get('match') or {}
+        if match and any(r.get(k) != v for k, v in match.items()):
+            stats['skipped'] += 1
+            continue
         mode = e.get('mode', 'safe')
+        if mode == 'xaml':
+            continue
         if mode == 'safe' and is_risky(r):
             stats['skipped'] += 1
             continue
@@ -281,6 +288,24 @@ def main():
             repl[(src.index(old), src.index(old) + len(old))] = new
             patches.append('checkForUpdates=false')
 
+    # repo-specific code patches (source anchors are kept in translations/zh-CN.patches.json)
+    if args.patches and os.path.exists(args.patches):
+        patch_cfg = json.load(open(args.patches, encoding='utf-8'))
+        for pt in patch_cfg.get('patches', []):
+            old = pt.get('old')
+            new = pt.get('new')
+            if not old or new is None:
+                errors.append('invalid code patch %r' % pt.get('name'))
+                continue
+            cnt = src.count(old)
+            if cnt != 1:
+                if pt.get('required', True):
+                    errors.append('code patch anchor %r found %d times (expected 1)' % (pt.get('name'), cnt))
+                continue
+            start = src.index(old)
+            repl[(start, start + len(old))] = new
+            patches.append('code:%s' % pt.get('name'))
+
     # context entries with zero matches => stale anchor rule
     for e in entries:
         if e.get('mode') == 'context' and e['en'] not in zh_by_en:
@@ -297,6 +322,15 @@ def main():
         all_xaml |= visible_xaml_values(block)
     stale = [e['en'] for e in entries if e['en'] not in all_ps and e['en'] not in all_xaml]
     stats['stale_entries'] = len(stale)
+
+    # Drop replacements nested inside a wider replacement (e.g. literals inside a
+    # rewritten function block). Keeping the widest span avoids overlapping offsets.
+    keep_keys = []
+    for k in sorted(repl.keys(), key=lambda kv: (kv[0], -(kv[1] - kv[0]))):
+        if any(s <= k[0] and k[1] <= e for s, e in keep_keys):
+            continue
+        keep_keys.append(k)
+    repl = {k: repl[k] for k in keep_keys}
 
     items = sorted(repl.items(), key=lambda kv: -kv[0][0])
     out = src

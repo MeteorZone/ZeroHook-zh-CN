@@ -103,6 +103,19 @@ jobs:
             dist/SHA256SUMS.txt
             dist/ZeroHook-zh-CN-source.zip
 
+      - name: Ensure release tag exists
+        if: ${{ inputs.publish == 'true' }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.fetch.outputs.tag }}"
+          if (-not $tag) { throw "empty upstream tag" }
+          if (git tag --list $tag) {
+            Write-Host "tag $tag already exists"
+          } else {
+            git tag $tag
+            git push origin $tag
+          }
+
       - name: Create draft release
         if: ${{ inputs.publish == 'true' }}
         uses: softprops/action-gh-release@v2
@@ -115,6 +128,7 @@ jobs:
             ZeroHook ${{ steps.fetch.outputs.tag }} 的简体中文社区构建（非官方）。
 
             - 基于上游 tag ${{ steps.fetch.outputs.tag }} 的源码构建，仅汉化界面文本
+            - PC 诊断（PC 健康检查 / DPC / MSI）与 Windows 错误页已完整汉化
             - 上游发布说明：https://github.com/GS-ZeroHook/ZeroHook/releases/tag/${{ steps.fetch.outputs.tag }}
             - 本构建未签名；如出现 SmartScreen 或杀软提示请自行判断
             - 对应源码：ZeroHook-zh-CN-source.zip（GPL-3.0）

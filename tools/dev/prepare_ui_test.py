@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """DEV ONLY: turn a translated ZeroHook.ps1 into a UI-test variant.
 
 The variant:
@@ -86,6 +86,28 @@ function Save-ZHWindowPng {
     } catch { }
 }
 
+
+function Wait-Ui {
+    param([int]$Ms)
+    $frame = New-Object System.Windows.Threading.DispatcherFrame
+    $timer = New-Object System.Windows.Threading.DispatcherTimer
+    $timer.Interval = [TimeSpan]::FromMilliseconds($Ms)
+    $timer.Add_Tick({ $timer.Stop(); $frame.Continue = $false })
+    $timer.Start()
+    try { [System.Windows.Threading.Dispatcher]::PushFrame($frame) } finally { $timer.Stop() }
+}
+
+
+function Wait-HealthLoaded {
+    param($Win)
+    $txt = $null
+    try { $txt = $Win.FindName("TxtHcSummary") } catch {}
+    for ($k = 0; $k -lt 40; $k++) {
+        if ($txt -and $txt.Text -and $txt.Text -notmatch 'Checking hardware|正在检查') { return }
+        try { Wait-Ui -Ms 500 } catch {}
+    }
+}
+
 function Invoke-ZHTestDump {
     param($Win, [string]$DumpPath, [string]$PngDir)
     $lines = New-Object System.Collections.Generic.List[string]
@@ -96,11 +118,27 @@ function Invoke-ZHTestDump {
         $orig = $tabs.SelectedIndex
         for ($i=0; $i -lt $tabs.Items.Count; $i++) {
             $tabs.SelectedIndex = $i
+            try { Wait-Ui -Ms 3500 } catch {}
+            if ($i -eq 3) { try { Wait-HealthLoaded -Win $Win } catch {} }
             $Win.UpdateLayout()
             try { $Win.Dispatcher.Invoke([System.Action]{}, [System.Windows.Threading.DispatcherPriority]::Render) } catch {}
             $lines.Add("===== TAB $i =====")
             foreach ($t in (Get-ZHWinText $Win)) { $lines.Add($t) }
             if ($PngDir) { Save-ZHWindowPng -Win $Win -Path (Join-Path $PngDir "tab_$i.png") }
+            if ($i -eq 3) {
+                foreach ($sub in @("BtnDiagTabHealth", "BtnDiagTabDpc", "BtnDiagTabMsi")) {
+                    $sb = $null
+                    try { $sb = $Win.FindName($sub) } catch {}
+                    if (-not $sb) { continue }
+                    try { $sb.RaiseEvent((New-Object System.Windows.RoutedEventArgs([System.Windows.Controls.Button]::ClickEvent))) } catch {}
+                    try { Wait-Ui -Ms 4500 } catch {}
+                    if ($sub -eq "BtnDiagTabHealth") { try { Wait-HealthLoaded -Win $Win } catch {} }
+                    $Win.UpdateLayout()
+                    $lines.Add("===== SUBTAB $sub =====")
+                    foreach ($t in (Get-ZHWinText $Win)) { $lines.Add($t) }
+                    if ($PngDir) { Save-ZHWindowPng -Win $Win -Path (Join-Path $PngDir ("sub_" + $sub + ".png")) }
+                }
+            }
         }
         $tabs.SelectedIndex = $orig
         $Win.UpdateLayout()
@@ -116,7 +154,7 @@ s = s.replace(inject_point, helper + r'''
 if ($env:ZEROHOOK_UI_TEST) {
     $Script:ZHTestWindow = $Window
     $Script:ZHTestTimer = New-Object System.Windows.Threading.DispatcherTimer
-    $Script:ZHTestTimer.Interval = [TimeSpan]::FromMilliseconds(1000)
+    $Script:ZHTestTimer.Interval = [TimeSpan]::FromMilliseconds(3000)
     $Script:ZHTestTicks = 0
     $Script:ZHTestTimer.Add_Tick({
         $Script:ZHTestTicks++
