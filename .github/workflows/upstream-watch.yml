@@ -47,6 +47,8 @@ jobs:
           $tag = "${{ steps.fetch.outputs.tag }}"
           $existing = git tag --list $tag
           if ($existing) { Write-Host "tag $tag already exists in this repo"; "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8; exit 0 }
+          $meta = (Get-Content translations/zh-CN.json -Raw | ConvertFrom-Json).meta.upstreamTag
+          if ($meta -eq $tag.TrimStart('v')) { Write-Host "catalog already targets $tag"; "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8; exit 0 }
           $openPr = gh pr list --state open --search "in:title upstream $tag" --json number --jq "length"
           if ($openPr -ne "0") { Write-Host "an open pull request for $tag already exists"; "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8; exit 0 }
           "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
