@@ -106,7 +106,12 @@ jobs:
             git commit -m "translations: sync with upstream $tag"
             git push -u origin $branch --force
             $summary = Get-Content build/summary.txt -Raw
-            gh pr create --title "Sync translations with upstream $tag" --body $summary --base main --head $branch
+            gh pr create --title "Sync translations with upstream $tag" --body $summary --base main --head $branch 2>&1 | Write-Host
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "pull request creation failed (check the 'Allow GitHub Actions to create and approve pull requests' setting); opening an issue instead"
+              $body = $summary + [char]10 + [char]10 + "Branch pushed: " + $branch
+              gh issue create --title "Sync translations with upstream $tag" --body $body
+            }
           } else {
             Write-Host "no catalog changes to commit"
           }
