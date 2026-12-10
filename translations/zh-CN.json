@@ -114,9 +114,26 @@
    "mode": "safe"
   },
   {
+   "en": "         User-mode GPU driver FPS / 1% low regressions still need an in-game benchmark (CapFrameX / PresentMon).",
+   "zh": "         用户态 GPU 驱动的 FPS / 1% low 回退仍需通过游戏内基准测试（CapFrameX / PresentMon）确认。",
+   "mode": "safe"
+  },
+  {
    "en": "    Kept on purpose: $($keptLabels -join ', ') (Exclusions List or an option that is off).",
    "zh": "    有意保留：$($keptLabels -join ', ')（位于排除列表，或相关选项已关闭）。",
    "mode": "safe"
+  },
+  {
+   "en": "    Note: $($e.Hint.Text)",
+   "zh": "    注意：$($e.Hint.Text)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "    Note: $reLimiterNote",
+   "zh": "    注意：$reLimiterNote",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "    Windows background recording is also on.",
@@ -129,8 +146,37 @@
    "mode": "safe"
   },
   {
+   "en": "   Baseline: $($Baseline.Timestamp)  |  $($Baseline.Seconds) s  |  GPU: $($Baseline.GpuSummary)",
+   "zh": "   基线：$($Baseline.Timestamp)  |  $($Baseline.Seconds) 秒  |  GPU：$($Baseline.GpuSummary)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "   Current:  $($Current.Timestamp)  |  $($Current.Seconds) s  |  GPU: $($Current.GpuSummary)",
+   "zh": "   当前：$($Current.Timestamp)  |  $($Current.Seconds) 秒  |  GPU：$($Current.GpuSummary)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "   Note: capture durations differ ($($Baseline.Seconds) s vs $($Current.Seconds) s) - use the same duration for apples-to-apples comparisons.",
+   "zh": "   注意：两次采集时长不同（$($Baseline.Seconds) 秒 vs $($Current.Seconds) 秒）——请使用相同时长进行对等比较。",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "   Note: compares kernel driver DPC/ISR latency and timer jitter only.",
+   "zh": "   注意：仅比较内核驱动 DPC/ISR 延迟与定时器抖动。",
+   "mode": "safe"
+  },
+  {
    "en": "  ($($items.Count) item$(if ($items.Count -ne 1) { 's' }) - click [+] to show)",
    "zh": "  （$($items.Count) 项 - 点击 [+] 显示）",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "  -  happened $($g.Count) times since $($g.First.ToString('d MMM HH:mm'))",
+   "zh": "  -  自 $($g.First.ToString('M月d日 HH:mm')) 起已发生 $($g.Count) 次",
    "mode": "safe",
    "raw": true
   },
@@ -151,9 +197,21 @@
    "mode": "safe"
   },
   {
+   "en": "  Offset: 0x$($offset -replace '^0x','')",
+   "zh": "  偏移：0x$($offset -replace '^0x','')",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "  The same for every account: services, scheduled tasks, overlays in Program Files and Windows, Vulkan layers and startup entries for all users, and Windows' policies.",
    "zh": "  对所有账户同样处理：服务、计划任务、Program Files 和 Windows 中的覆盖层、Vulkan 层以及所有用户的启动项，还有 Windows 的策略。",
    "mode": "safe"
+  },
+  {
+   "en": "  Tip: $($it.Tip)",
+   "zh": "  提示：$($it.Tip)",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "  [BLOCKED ON DISK - restart game to unload]",
@@ -233,6 +291,11 @@
    "mode": "safe"
   },
   {
+   "en": " A blue screen was recorded for this restart.",
+   "zh": " 本次重启记录到一次蓝屏。",
+   "mode": "safe"
+  },
+  {
    "en": " Already restored.",
    "zh": " 已恢复。",
    "mode": "safe"
@@ -250,6 +313,23 @@
   {
    "en": " Disabled $($r.Changed -join ', ')$reMsg.",
    "zh": " 已禁用 $($r.Changed -join ', ')$reMsg。",
+   "mode": "safe"
+  },
+  {
+   "en": " Error: $errText",
+   "zh": " 错误：$errText",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": " Error: $exc",
+   "zh": " 错误：$exc",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": " Especially important on your dual-CCD Ryzen 9 so AMD's 3D V-Cache driver parks games onto one CCD.",
+   "zh": " 这对你的双 CCD Ryzen 9 尤为重要，AMD 的 3D V-Cache 驱动会将游戏固定到一个 CCD 上。",
    "mode": "safe"
   },
   {
@@ -296,9 +376,25 @@
    "mode": "safe"
   },
   {
+   "en": " [HW supports MSI]",
+   "zh": " [硬件支持 MSI]",
+   "mode": "safe"
+  },
+  {
    "en": " and ",
    "zh": " 和 ",
    "mode": "safe"
+  },
+  {
+   "en": " and Windows restarted it",
+   "zh": "，随后 Windows 重启了该服务",
+   "mode": "safe"
+  },
+  {
+   "en": " and timer jitter is low (P99 = $([math]::Round([double]$TimerResult.P99ExtraUs, 1)) us)",
+   "zh": "且计时器抖动较低（P99 = $([math]::Round([double]$TimerResult.P99ExtraUs, 1)) 微秒）",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": " is",
@@ -306,13 +402,29 @@
    "mode": "safe"
   },
   {
+   "en": " on $adNames",
+   "zh": " 于 $adNames",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": " on $vol",
    "zh": " 位于 $vol",
    "mode": "safe"
   },
   {
+   "en": " us",
+   "zh": " 微秒",
+   "mode": "safe"
+  },
+  {
    "en": " was",
    "zh": " 原为",
+   "mode": "safe"
+  },
+  {
+   "en": " | Warnings: ",
+   "zh": " | 警告：",
    "mode": "safe"
   },
   {
@@ -339,6 +451,12 @@
    "en": "$($app.Name) (Store app startup task $taskName)",
    "zh": "$($app.Name)（应用商店应用启动任务 $taskName）",
    "mode": "safe"
+  },
+  {
+   "en": "$($badDrives.Count) of $($pDisks.Count) drive(s) flagged: ",
+   "zh": "$($pDisks.Count) 个驱动器中有 $($badDrives.Count) 个被标记：",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "$($devs.Count) PCI devices   |   $msiOnCnt using MSI   |   $irqCnt using legacy Line IRQ",
@@ -383,6 +501,18 @@
    "raw": true
   },
   {
+   "en": "$($gpuVrr.TechName): ON",
+   "zh": "$($gpuVrr.TechName)：开启",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "$($gpuVrr.TechName): ON ($modeStr)",
+   "zh": "$($gpuVrr.TechName)：开启（$modeStr）",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "$($group.Name)  ($(@($group.Items).Count))",
    "zh": "$($group.Name)  ($(@($group.Items).Count))",
    "mode": "safe"
@@ -401,6 +531,18 @@
   {
    "en": "$($items.Count) problem$(if ($items.Count -ne 1) { 's' }) in the $($rangeText)$(if ($newCount) { \", $newCount new since you last looked\" }). Click a type to show only that. Repeats of the same problem are grouped.",
    "zh": "$($items.Count) 个问题（$($rangeText)）$(if ($newCount) { '，自上次查看以来新增 ' + $newCount })。点击类型可只显示该类；重复的同类问题会合并显示。",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "$($legacyAny.Count) controllers use legacy Line IRQ, which can share interrupt lines and add DPC/ISR contention.",
+   "zh": "$($legacyAny.Count) 个控制器使用传统 Line IRQ，可能共享中断线并增加 DPC/ISR 争用。",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "$($legacyCapable.Count) device(s) use legacy Line IRQ even though hardware supports MSI/MSI-X ($names). Switching MSI-capable GPU, audio, NIC or USB controllers to MSI avoids shared IRQ stalls.",
+   "zh": "$($legacyCapable.Count) 个设备在硬件支持 MSI/MSI-X 的情况下仍使用传统 Line IRQ（$names）。将支持 MSI 的 GPU、音频、网卡或 USB 控制器切换为 MSI，可避免共享 IRQ 卡顿。",
    "mode": "safe",
    "raw": true
   },
@@ -568,6 +710,24 @@
    "en": "$([char]0x2713) Blocked: Steam Fossilize is blocked on disk ($($block.Detail)), so it can't load in this game.",
    "zh": "$([char]0x2713) 已屏蔽：Steam Fossilize 已在磁盘上被屏蔽（$($block.Detail)），因此它无法在此游戏中加载。",
    "mode": "safe"
+  },
+  {
+   "en": "$([int]$span.TotalDays) days ago",
+   "zh": "$([int]$span.TotalDays) 天前",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "$([int]$span.TotalHours) h ago",
+   "zh": "$([int]$span.TotalHours) 小时前",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "$([int]$span.TotalMinutes) min ago",
+   "zh": "$([int]$span.TotalMinutes) 分钟前",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "$(if ($Kind -eq 'Crash') { 'crashed' } else { 'closed' }) $ranText after it started",
@@ -743,6 +903,12 @@
    "raw": true
   },
   {
+   "en": "$hddCnt HDD",
+   "zh": "$hddCnt 个 HDD",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "$name ($mb MB) is ready to send to whoever is helping you with this blue screen, for example GS on ZeroHook's Discord.\n\nA crash file holds part of what was in your PC's memory when Windows crashed, such as the names and folders of programs and files that were in use, so only send it to someone you trust.",
    "zh": "$name ($mb MB) 已准备好，可以发送给正在帮你排查这次蓝屏的人，例如 ZeroHook Discord 上的 GS。崩溃转储文件包含 Windows 崩溃时你电脑内存中的部分内容，例如当时正在使用的程序和文件的名称及文件夹，因此只应发送给你信任的人。",
    "mode": "safe"
@@ -798,6 +964,12 @@
    "mode": "safe"
   },
   {
+   "en": "$ssdCnt SSD/NVMe",
+   "zh": "$ssdCnt 个 SSD/NVMe",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "$storeLabel Library ($leaf)",
    "zh": "$storeLabel 库 ($leaf)",
    "mode": "safe"
@@ -823,6 +995,24 @@
    "mode": "safe"
   },
   {
+   "en": "$wd DPC Avg",
+   "zh": "$wd DPC 平均",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "$wd DPC Max",
+   "zh": "$wd DPC 最大值",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "$wd ISR Max",
+   "zh": "$wd ISR 最大",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "$what that Windows loads into programs using the network (Winsock provider) - $($u.Description)",
    "zh": "$what：Windows 加载到使用网络的程序中的组件（Winsock 提供程序） - $($u.Description)",
    "mode": "safe"
@@ -846,6 +1036,12 @@
   {
    "en": "($totalQueued file$(if ($totalQueued -ne 1) { 's' }) - click [+] to show)",
    "zh": "($totalQueued 个文件 - 点击 [+] 显示)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "(?i)^Downloaded Maps Manager$",
+   "zh": "已下载地图管理器",
    "mode": "safe",
    "raw": true
   },
@@ -935,6 +1131,11 @@
    "mode": "safe"
   },
   {
+   "en": ". Use Windows Balanced power plan (High/Ultimate Performance disables core parking), keep AMD Chipset drivers installed, and leave Game Mode ON.",
+   "zh": "。请使用 Windows 平衡电源计划（高性能/卓越性能会禁用核心停泊），保持 AMD 芯片组驱动已安装，并让游戏模式保持开启。",
+   "mode": "safe"
+  },
+  {
    "en": ".NET CRASH",
    "zh": ".NET 崩溃",
    "mode": "safe"
@@ -949,6 +1150,16 @@
    "zh": "3DMark、Borderless Gaming、Lossless Scaling、Wallpaper Engine 和 Steamworks Common Redistributables（Steam 的共享安装程序）曾被当作 Steam 游戏。它们其实是工具，因此不再与你的游戏一起列在 Defender 排除项标签页或游戏模式列表中，实时 DLL 挂钩也不会再把它们选为运行中的游戏或自动附加到它们。",
    "mode": "safe",
    "optional": true
+  },
+  {
+   "en": "6. PLAIN-ENGLISH SUMMARY",
+   "zh": "6. 通俗易懂的总结",
+   "mode": "safe"
+  },
+  {
+   "en": "7. COMPARISON VS SAVED BASELINE",
+   "zh": "7. 与已保存基线对比",
+   "mode": "safe"
   },
   {
    "en": "9426MICRO-STARINTERNATION.MSICenter_",
@@ -1170,6 +1381,12 @@
    "mode": "safe"
   },
   {
+   "en": "AMD 3D V-Cache service ($vcacheTxt)",
+   "zh": "AMD 3D V-Cache 服务（$vcacheTxt）",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "AMD DirectX, OpenGL and Vulkan shader caches (DxCache, DxcCache, GLCache, VkCache).",
    "zh": "AMD 的 DirectX、OpenGL 和 Vulkan 着色器缓存（DxCache、DxcCache、GLCache、VkCache）。",
    "mode": "safe"
@@ -1188,6 +1405,12 @@
    "en": "AMD FSR",
    "zh": "AMD FSR",
    "mode": "safe"
+  },
+  {
+   "en": "AMD PPM driver ($ppmTxt)",
+   "zh": "AMD PPM 驱动（$ppmTxt）",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "AMD Radeon GPU driver",
@@ -1319,6 +1542,11 @@
   {
    "en": "Account-related notifications in Windows Settings",
    "zh": "Windows 设置中的账户相关通知",
+   "mode": "safe"
+  },
+  {
+   "en": "Active page file detected.",
+   "zh": "检测到活动页面文件。",
    "mode": "safe"
   },
   {
@@ -1742,6 +1970,11 @@
   {
    "en": "Audio driver",
    "zh": "音频驱动",
+   "mode": "safe"
+  },
+  {
+   "en": "Auto HDR: ON",
+   "zh": "自动 HDR：开启",
    "mode": "safe"
   },
   {
@@ -2783,6 +3016,11 @@
    "mode": "safe"
   },
   {
+   "en": "CPU slowdown",
+   "zh": "CPU 降速",
+   "mode": "safe"
+  },
+  {
    "en": "CRASH",
    "zh": "崩溃",
    "mode": "context",
@@ -2886,6 +3124,11 @@
    "mode": "safe"
   },
   {
+   "en": "Check background CPU spikes, active power plan, and motherboard BIOS/AGESA.",
+   "zh": "检查后台 CPU 峰值、当前电源计划以及主板 BIOS/AGESA。",
+   "mode": "safe"
+  },
+  {
    "en": "Check connected game controllers, verify Windows controller services (XboxGipSvc and GameInput, which ZeroHook never touches), toggle Steam overlay / Steam Input support or DualSense software with one click, and troubleshoot USB dock or 2.4 GHz dongle disconnects.",
    "zh": "检查已连接的游戏手柄，验证 Windows 手柄服务（XboxGipSvc 和 GameInput，ZeroHook 从不改动它们），一键切换 Steam 覆盖层 / Steam 输入支持或 DualSense 软件，并排查 USB 坞站或 2.4 GHz 接收器断连问题。",
    "mode": "safe"
@@ -2893,6 +3136,11 @@
   {
    "en": "Check connected game controllers, verify Windows controller services, and switch Steam overlay / Steam Input, the Xbox button shortcut, or DualSense software with one click.",
    "zh": "检查已连接的游戏手柄，验证 Windows 手柄服务，并一键切换 Steam 覆盖层 / Steam 输入、Xbox 按钮快捷方式或 DualSense 软件。",
+   "mode": "safe"
+  },
+  {
+   "en": "Check display / iGPU driver version.",
+   "zh": "检查显示适配器 / 核显驱动版本。",
    "mode": "safe"
   },
   {
@@ -3136,6 +3384,12 @@
    "en": "Clean Up Uninstalled Games",
    "zh": "清理已卸载的游戏",
    "mode": "safe"
+  },
+  {
+   "en": "Clean idle run: $drNote$tNote - well within normal gaming limits (< 250 us).",
+   "zh": "空闲运行干净：$drNote$tNote - 完全处于正常游戏限制内（< 250 微秒）。",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "Clean up uninstalled",
@@ -3575,6 +3829,12 @@
    "mode": "safe"
   },
   {
+   "en": "Could not read the Windows event logs: $($_.Exception.Message)",
+   "zh": "无法读取 Windows 事件日志：$($_.Exception.Message)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "Could not remove '$LauncherReapplyTaskName': $errCtx",
    "zh": "无法移除「$LauncherReapplyTaskName」：$errCtx",
    "mode": "safe"
@@ -3697,6 +3957,12 @@
    "raw": true
   },
   {
+   "en": "Custom page file ($allocGbText allocated$peakText).",
+   "zh": "自定义页面文件（已分配 $allocGbText$peakText）。",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "DETECTED GAMES & LIBRARIES",
    "zh": "检测到的游戏与库",
    "mode": "safe"
@@ -3778,6 +4044,11 @@
   {
    "en": "Debug: ON until $($Script:DebugExpiresUtc.ToLocalTime().ToString('HH:mm'))",
    "zh": "调试：开启，直到 $($Script:DebugExpiresUtc.ToLocalTime().ToString('HH:mm'))",
+   "mode": "safe"
+  },
+  {
+   "en": "Default (ON on VRR displays)",
+   "zh": "默认（VRR 显示器上开启）",
    "mode": "safe"
   },
   {
@@ -4085,6 +4356,11 @@
    "mode": "safe"
   },
   {
+   "en": "Displays probe failed",
+   "zh": "显示器探测失败",
+   "mode": "safe"
+  },
+  {
    "en": "Documentation: added a dedicated Less VRR flicker on OLED and VA monitors section to README.md and ZeroHook-Documentation.pdf.",
    "zh": "文档：在 README.md 和 ZeroHook-Documentation.pdf 中新增了专门的「减少 OLED 和 VA 显示器上的 VRR 闪烁」章节。",
    "mode": "safe",
@@ -4116,8 +4392,25 @@
    "mode": "safe"
   },
   {
+   "en": "Drive $($dk.DeviceId)",
+   "zh": "驱动器 $($dk.DeviceId)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "Drive health (SMART)",
    "zh": "驱动器健康（SMART）",
+   "mode": "safe"
+  },
+  {
+   "en": "Drivers look healthy: $drNote - well within normal gaming limits (< 250 us).",
+   "zh": "驱动看起来健康：$drNote - 完全处于正常游戏限制内（< 250 微秒）。",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "Dual-CCD X3D core parking needs: ",
+   "zh": "双 CCD X3D 核心停泊需要：",
    "mode": "safe"
   },
   {
@@ -4264,6 +4557,12 @@
    "zh": "错误代码 0xc0000602（快速失败）现在会用通俗语言解释；在 dcomp.dll 或 coremessaging.dll（Windows 中绘制应用窗口的组件）中报告的崩溃，现在会说明原因通常是程序本身，而不是该文件。",
    "mode": "safe",
    "optional": true
+  },
+  {
+   "en": "Error: $errText",
+   "zh": "错误：$errText",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "Every DLL loaded in the process, including Windows' own. A big number is normal.",
@@ -4834,6 +5133,27 @@
    "mode": "safe"
   },
   {
+   "en": "FreeSync in AMD Software: Adrenalin Edition",
+   "zh": "AMD Software: Adrenalin Edition 中的 FreeSync",
+   "mode": "safe"
+  },
+  {
+   "en": "FreeSync off",
+   "zh": "FreeSync 已关闭",
+   "mode": "safe"
+  },
+  {
+   "en": "FreeSync: OFF (display supports FreeSync)",
+   "zh": "FreeSync：关闭（显示器支持 FreeSync）",
+   "mode": "safe"
+  },
+  {
+   "en": "Full (x$($ok0.CurrentLinkWidth) Gen $($ok0.CurrentLinkSpeed))",
+   "zh": "全速（x$($ok0.CurrentLinkWidth) Gen $($ok0.CurrentLinkSpeed)）",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "Full Rescan",
    "zh": "完整重新扫描",
    "mode": "safe"
@@ -4841,6 +5161,11 @@
   {
    "en": "Full rescan",
    "zh": "完整重新扫描",
+   "mode": "safe"
+  },
+  {
+   "en": "Full speed",
+   "zh": "全速",
    "mode": "safe"
   },
   {
@@ -4856,8 +5181,28 @@
    "raw": true
   },
   {
+   "en": "Fullscreen only",
+   "zh": "仅全屏",
+   "mode": "safe"
+  },
+  {
    "en": "Fun facts and tips on the lock screen",
    "zh": "锁屏上的趣味事实和提示",
+   "mode": "safe"
+  },
+  {
+   "en": "G-SYNC in NVIDIA Control Panel",
+   "zh": "NVIDIA 控制面板中的 G-SYNC",
+   "mode": "safe"
+  },
+  {
+   "en": "G-SYNC off",
+   "zh": "G-SYNC 已关闭",
+   "mode": "safe"
+  },
+  {
+   "en": "G-SYNC: OFF (display supports VRR)",
+   "zh": "G-SYNC：关闭（显示器支持 VRR）",
    "mode": "safe"
   },
   {
@@ -4960,6 +5305,11 @@
   {
    "en": "GPU Scheduling (HAGS)",
    "zh": "GPU 调度（HAGS）",
+   "mode": "safe"
+  },
+  {
+   "en": "GPU driver error",
+   "zh": "GPU 驱动错误",
    "mode": "safe"
   },
   {
@@ -5138,6 +5488,12 @@
    "raw": true
   },
   {
+   "en": "Gen $cs (max Gen $ms)",
+   "zh": "Gen $cs（最高 Gen $ms）",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "Get tips and suggestions when using Windows",
    "zh": "使用 Windows 时获取提示和建议",
    "mode": "safe"
@@ -5258,6 +5614,16 @@
    "mode": "safe"
   },
   {
+   "en": "Health: Unhealthy",
+   "zh": "健康状况：不健康",
+   "mode": "safe"
+  },
+  {
+   "en": "Health: Warning",
+   "zh": "健康状况：警告",
+   "mode": "safe"
+  },
+  {
    "en": "Help GS improve ZeroHook's block lists.",
    "zh": "帮助 GS 改进 ZeroHook 的屏蔽列表。",
    "mode": "safe"
@@ -5272,6 +5638,11 @@
    "zh": "隐藏此$(if ($isSvc) { '服务' } else { '应用' })",
    "mode": "safe",
    "raw": true
+  },
+  {
+   "en": "Hide-Username",
+   "zh": "隐藏用户名",
+   "mode": "safe"
   },
   {
    "en": "Hover tips open a little sooner, 0.3 seconds after the pointer stops, and tips on the links in the activity log stay up for 30 seconds now, like the others.",
@@ -6174,6 +6545,11 @@
    "mode": "safe"
   },
   {
+   "en": "Max savings",
+   "zh": "最大节能",
+   "mode": "safe"
+  },
+  {
    "en": "May also stop RTSS frame limiting and on-screen display for this title.",
    "zh": "还可能停止此游戏的 RTSS 帧率限制和屏幕显示。",
    "mode": "safe"
@@ -6313,6 +6689,11 @@
    "mode": "safe"
   },
   {
+   "en": "Min savings",
+   "zh": "最小节能",
+   "mode": "safe"
+  },
+  {
    "en": "Min wait",
    "zh": "最短等待",
    "mode": "safe"
@@ -6335,6 +6716,11 @@
   {
    "en": "Mod logs from the game's folder",
    "zh": "游戏文件夹中的 mod 日志",
+   "mode": "safe"
+  },
+  {
+   "en": "Moderate savings",
+   "zh": "中等节能",
    "mode": "safe"
   },
   {
@@ -6366,6 +6752,11 @@
   {
    "en": "Motherboard & background",
    "zh": "主板与后台",
+   "mode": "safe"
+  },
+  {
+   "en": "Motherboard ACPI / embedded controller",
+   "zh": "主板 ACPI / 嵌入式控制器",
    "mode": "safe"
   },
   {
@@ -6562,6 +6953,11 @@
    "mode": "safe"
   },
   {
+   "en": "NVMe / storage controller driver",
+   "zh": "NVMe / 存储控制器驱动",
+   "mode": "safe"
+  },
+  {
    "en": "NVMe PCIe link",
    "zh": "NVMe PCIe 链路",
    "mode": "safe"
@@ -6610,6 +7006,11 @@
   {
    "en": "Network folders can't be excluded here. Choose a folder or executable on this PC.",
    "zh": "无法在此排除网络文件夹。请选择此 PC 上的文件夹或可执行文件。",
+   "mode": "safe"
+  },
+  {
+   "en": "Network stack / NIC driver",
+   "zh": "网络协议栈 / 网卡驱动",
    "mode": "safe"
   },
   {
@@ -6774,6 +7175,11 @@
    "mode": "safe"
   },
   {
+   "en": "No crashes, freezes or driver errors in the last 3 days.",
+   "zh": "最近 3 天内没有崩溃、卡死或驱动错误。",
+   "mode": "safe"
+  },
+  {
    "en": "No game .exe was found in $(Get-UserNameDisplayText $entry.GamePath). Use this game's Executables button and Browse .exe... to choose one.",
    "zh": "在 $(Get-UserNameDisplayText $entry.GamePath) 中未找到游戏 .exe。请使用此游戏的「可执行文件」按钮和「浏览 .exe...」选择一个。",
    "mode": "safe"
@@ -6891,6 +7297,11 @@
    "mode": "safe"
   },
   {
+   "en": "Normal while active; update the game/anti-cheat if spikes persist at idle.",
+   "zh": "活动时属正常；若空闲时仍出现峰值，请更新游戏/反作弊程序。",
+   "mode": "safe"
+  },
+  {
    "en": "Not a ZeroHook profile",
    "zh": "不是 ZeroHook 配置文件",
    "mode": "safe"
@@ -6969,6 +7380,12 @@
    "en": "Not supported",
    "zh": "不支持",
    "mode": "safe"
+  },
+  {
+   "en": "Note: $($werOff.Note)",
+   "zh": "注意：$($werOff.Note)",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "Note: Steam turns its Vulkan layers back on every time it starts. With Auto-Run on, ZeroHook turns them off again after sign-in and 20 s after Steam starts.",
@@ -7167,6 +7584,11 @@
    "mode": "safe"
   },
   {
+   "en": "Off (default)",
+   "zh": "关闭（默认）",
+   "mode": "safe"
+  },
+  {
    "en": "Off: your RGB apps stay blocked and are not started at sign-in.",
    "zh": "关闭：你的 RGB 应用保持被屏蔽，且不会在登录时启动。",
    "mode": "safe"
@@ -7179,6 +7601,11 @@
   {
    "en": "Often spikes alongside GPU drivers, overlays, HAGS, or display wake-ups.",
    "zh": "常与 GPU 驱动、覆盖层、HAGS 或显示器唤醒一同出现尖峰。",
+   "mode": "safe"
+  },
+  {
+   "en": "Often triggered by RGB/sensor polling apps (keep blocked in ZeroHook) or BIOS/chipset firmware.",
+   "zh": "通常由 RGB/传感器轮询程序触发（请在 ZeroHook 中保持阻止）或 BIOS/芯片组固件引起。",
    "mode": "safe"
   },
   {
@@ -7510,6 +7937,11 @@
    "mode": "all"
   },
   {
+   "en": "PCI BAR probe failed",
+   "zh": "PCI BAR 探测失败",
+   "mode": "safe"
+  },
+  {
    "en": "PCI GPU, network, storage, USB and audio controllers: Message-Signaled Interrupts (MSI) vs legacy shared line IRQs and CPU affinity policy.",
    "zh": "PCI GPU、网络、存储、USB 和音频控制器：消息信号中断（MSI）与传统共享线路 IRQ 以及 CPU 亲和性策略。",
    "mode": "safe"
@@ -7690,6 +8122,12 @@
    "mode": "safe"
   },
   {
+   "en": "Power Plan is '$($scheme.Name)' (Balanced required)",
+   "zh": "电源计划为「$($scheme.Name)」（需要平衡模式）",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "Power Plan tweaks & PC Health Check: fixed a property typo (.Output instead of .StdOut) in the powercfg fallback used when reading active power plan settings (especially custom plans and hidden AC settings like USB 3 Link Power Management).",
    "zh": "电源计划调整项与 PC 健康检查：修复了读取活动电源计划设置时（尤其是自定义计划以及 USB 3 链路电源管理等隐藏的交流电源设置）所用 powercfg 回退路径中的属性拼写错误（.Output 应为 .StdOut）。",
    "mode": "safe",
@@ -7723,6 +8161,11 @@
   {
    "en": "Precompile QA mode is ON: pipeline creation is tried twice when the cache misses (more hitching while shaders compile). $fix",
    "zh": "预编译 QA 模式已开启：缓存未命中时会尝试两次创建管线（着色器编译期间卡顿更多）。$fix",
+   "mode": "safe"
+  },
+  {
+   "en": "Predictive failure",
+   "zh": "预测性故障",
    "mode": "safe"
   },
   {
@@ -7826,6 +8269,11 @@
   {
    "en": "Putting back $($selected.Count) selected item(s)...",
    "zh": "正在恢复 $($selected.Count) 个所选项目...",
+   "mode": "safe"
+  },
+  {
+   "en": "Query GPU VRR status",
+   "zh": "查询 GPU VRR 状态",
    "mode": "safe"
   },
   {
@@ -8091,6 +8539,21 @@
   {
    "en": "Read Windows Defender's exclusions and the detected games again",
    "zh": "重新读取 Windows Defender 的排除项和检测到的游戏",
+   "mode": "safe"
+  },
+  {
+   "en": "Read Windows event log",
+   "zh": "读取 Windows 事件日志",
+   "mode": "safe"
+  },
+  {
+   "en": "Read Windows event log batch (falling back to single queries)",
+   "zh": "读取 Windows 事件日志批次（回退到单条查询）",
+   "mode": "safe"
+  },
+  {
+   "en": "Read event",
+   "zh": "读取事件",
    "mode": "safe"
   },
   {
@@ -9997,6 +10460,17 @@
    "mode": "safe"
   },
   {
+   "en": "System managed ($allocGbText allocated$peakText).",
+   "zh": "系统管理（已分配 $allocGbText$peakText）。",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "System managed by Windows.",
+   "zh": "由 Windows 系统管理。",
+   "mode": "safe"
+  },
+  {
    "en": "System or third-party driver",
    "zh": "系统或第三方驱动",
    "mode": "safe"
@@ -10492,6 +10966,31 @@
    "optional": true
   },
   {
+   "en": "Timer delays > 500 us",
+   "zh": "定时器延迟 > 500 微秒",
+   "mode": "safe"
+  },
+  {
+   "en": "Timer wake-up P99",
+   "zh": "定时器唤醒 P99",
+   "mode": "safe"
+  },
+  {
+   "en": "Timer wake-up P99.9",
+   "zh": "定时器唤醒 P99.9",
+   "mode": "safe"
+  },
+  {
+   "en": "Timer wake-up Worst",
+   "zh": "定时器唤醒最差值",
+   "mode": "safe"
+  },
+  {
+   "en": "Timer wake-up latency looks clean (per-driver kernel trace was unavailable).",
+   "zh": "计时器唤醒延迟看起来干净（无法获取按驱动划分的内核跟踪）。",
+   "mode": "safe"
+  },
+  {
    "en": "Tip: Windows tweaks on the first tab also has an optional switch to keep FTH off.",
    "zh": "提示：第一个标签页上的 Windows 调整项还提供一个可选开关，用于让 FTH 保持关闭。",
    "mode": "safe"
@@ -10672,6 +11171,16 @@
    "mode": "safe"
   },
   {
+   "en": "Try More > Windows tweaks > Network adapter (NIC) power-saving off and update LAN/Wi-Fi drivers.",
+   "zh": "尝试「更多」> Windows 调整 > 关闭网卡（NIC）节能，并更新有线/无线网卡驱动。",
+   "mode": "safe"
+  },
+  {
+   "en": "Try More > Windows tweaks > USB power-saving off (desktops) or test unplugging high-polling dongles/hubs.",
+   "zh": "尝试「更多」> Windows 调整 > 关闭 USB 节能（台式机），或测试拔掉高轮询率的接收器/集线器。",
+   "mode": "safe"
+  },
+  {
    "en": "Try disabling MSI Afterburner Power % polling, checking PCIe ASPM, or testing a different driver.",
    "zh": "尝试禁用 MSI Afterburner 的功耗百分比轮询、检查 PCIe ASPM，或测试其他驱动。",
    "mode": "safe"
@@ -10842,6 +11351,18 @@
    "mode": "safe"
   },
   {
+   "en": "USB Suspend (AC): $usbText",
+   "zh": "USB 挂起（交流电）：$usbText",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "USB Suspend / 3 LPM (AC): $usbText / $usb3LpmText",
+   "zh": "USB 挂起 / 3 项 LPM（交流电）：$usbText / $usb3LpmText",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "USB controller driver",
    "zh": "USB 控制器驱动",
    "mode": "safe"
@@ -10897,6 +11418,18 @@
    "mode": "safe"
   },
   {
+   "en": "Uncorrected read errors: $($rel.ReadErrorsUncorrected)",
+   "zh": "未纠正读取错误：$($rel.ReadErrorsUncorrected)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "Uncorrected write errors: $($rel.WriteErrorsUncorrected)",
+   "zh": "未纠正写入错误：$($rel.WriteErrorsUncorrected)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "Unhide this $(if ($isSvc) { 'service' } else { 'app' })",
    "zh": "取消隐藏此$(if ($isSvc) { '服务' } else { '应用' })",
    "mode": "safe",
@@ -10930,6 +11463,11 @@
   {
    "en": "Update chipset, audio, and peripheral drivers.",
    "zh": "更新芯片组、音频和外设驱动。",
+   "mode": "safe"
+  },
+  {
+   "en": "Update motherboard / USB DAC audio driver and check MSI Mode & Interrupts.",
+   "zh": "更新主板 / USB DAC 音频驱动，并检查 MSI 模式与中断。",
    "mode": "safe"
   },
   {
@@ -11280,6 +11818,11 @@
    "mode": "safe"
   },
   {
+   "en": "Win 11 feature",
+   "zh": "Win 11 功能",
+   "mode": "safe"
+  },
+  {
    "en": "Win32 Long Paths enabled",
    "zh": "Win32 长路径已启用",
    "mode": "safe"
@@ -11287,6 +11830,11 @@
   {
    "en": "Win32 Long Paths enabled (remove 260-character limit)",
    "zh": "Win32 长路径已启用（移除 260 字符限制）",
+   "mode": "safe"
+  },
+  {
+   "en": "Windowed & Fullscreen",
+   "zh": "窗口化与全屏",
    "mode": "safe"
   },
   {
@@ -11317,6 +11865,11 @@
   {
    "en": "Windows 11 23H2+; sign-out or restart Explorer",
    "zh": "Windows 11 23H2+；注销或重启资源管理器",
+   "mode": "safe"
+  },
+  {
+   "en": "Windows 11 feature",
+   "zh": "Windows 11 功能",
    "mode": "safe"
   },
   {
@@ -11539,6 +12092,11 @@
    "mode": "safe"
   },
   {
+   "en": "Windows Game Mode is OFF",
+   "zh": "Windows 游戏模式已关闭",
+   "mode": "safe"
+  },
+  {
    "en": "Windows Game Mode is enabled.",
    "zh": "Windows 游戏模式已启用。",
    "mode": "safe"
@@ -11578,6 +12136,12 @@
    "en": "Windows Update peer-to-peer sharing (Delivery Optimization)",
    "zh": "Windows 更新点对点共享（传递优化）",
    "mode": "safe"
+  },
+  {
+   "en": "Windows VRR: $winVrrLabel",
+   "zh": "Windows VRR：$winVrrLabel",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "Windows Widgets (and its news feed, which uses Microsoft Edge WebView2) is running. To turn it off, go to Settings > Personalisation > Taskbar and switch Widgets off. Some Windows builds don't let ZeroHook's 'Windows extras' do this.",
@@ -11755,6 +12319,11 @@
   {
    "en": "Windows is running at least one monitor below its highest supported refresh rate. Open Settings > System > Display > Advanced display > Choose a refresh rate. If you intentionally chose a lower rate (for example 10-bit color over DisplayPort, avoiding DSC, or skipping a monitor overclock mode), you can ignore this.",
    "zh": "Windows 至少有一台显示器正以低于其最高支持刷新率的模式运行。请打开设置 > 系统 > 显示 > 高级显示 > 选择刷新率。如果你有意选择了较低的刷新率（例如在 DisplayPort 上使用 10 位色、避免 DSC，或跳过显示器超频模式），可以忽略此项。",
+   "mode": "safe"
+  },
+  {
+   "en": "Windows kernel / scheduler",
+   "zh": "Windows 内核 / 调度器",
    "mode": "safe"
   },
   {
@@ -11956,6 +12525,11 @@
    "optional": true
   },
   {
+   "en": "Worst single spike",
+   "zh": "最严重单次尖峰",
+   "mode": "safe"
+  },
+  {
    "en": "Worth it most on a Ryzen 9 with two CCDs (7900X3D, 7950X3D, 9900X, 9950X, 9900X3D, 9950X3D, 9950X3D2, 7945HX3D): AMD's driver keeps a game on one CCD only while Game Mode is on for it, so add all your games. On other CPUs the gain is small: steadier 1% lows when Discord or a browser runs beside the game, and no driver installs or restart prompts mid-game. A few CPU-heavy games lose a little with it, so remove one that feels slower. Add games only, not tools or launchers: Game Mode follows the window in front.",
    "zh": "它在具有两个 CCD 的 Ryzen 9（7900X3D、7950X3D、9900X、9950X、9900X3D、9950X3D、9950X3D2、7945HX3D）上最有价值：AMD 的驱动只有在游戏模式下才会让游戏只使用一个 CCD，所以请添加你的所有游戏。在其他 CPU 上收益很小：当 Discord 或浏览器在游戏旁边运行时，1% 最低帧会更稳定，而且游戏中途不会出现驱动安装或重启提示。少数 CPU 密集型游戏会因此略有损失，所以如果某个游戏感觉变慢，请将其移除。只添加游戏，不要添加工具或启动器：游戏模式跟随前台窗口。",
    "mode": "safe"
@@ -12090,6 +12664,11 @@
    "mode": "safe"
   },
   {
+   "en": "Your display supports AMD FreeSync, but it is turned off. Enable it in AMD Software: Adrenalin Edition > Gaming > Display (and in your monitor's OSD).",
+   "zh": "你的显示器支持 AMD FreeSync，但该功能已关闭。请在 AMD Software: Adrenalin Edition > 游戏 > 显示中启用（并在显示器 OSD 中开启）。",
+   "mode": "safe"
+  },
+  {
    "en": "Your last Block was Block Overlay Hooks Only, so Auto-Run re-applies only the overlay hooks and leaves services, startup apps and tasks alone. Block Everything makes it re-apply everything.",
    "zh": "你上次的屏蔽是仅屏蔽覆盖层挂钩，因此自动运行只会重新应用覆盖层挂钩，不会改动服务、启动应用和计划任务。全部屏蔽则会让它重新应用所有内容。",
    "mode": "safe"
@@ -12102,6 +12681,11 @@
   {
    "en": "Your options and Exclusions List have been loaded.\n\nClick Block Everything (or Block Overlay Hooks Only) when you are ready to apply them on this PC.",
    "zh": "你的选项和排除列表已加载。准备在这台 PC 上应用时，点击全部屏蔽（或仅屏蔽覆盖层挂钩）。",
+   "mode": "safe"
+  },
+  {
+   "en": "Your primary display supports VRR, but G-SYNC is off. Enable it in NVIDIA Control Panel > Set up G-SYNC (and verify Adaptive-Sync / VRR in your monitor's OSD).",
+   "zh": "你的主显示器支持 VRR，但 G-SYNC 已关闭。请在 NVIDIA 控制面板 > 设置 G-SYNC 中启用（并在显示器 OSD 中确认 Adaptive-Sync / VRR 已开启）。",
    "mode": "safe"
   },
   {
@@ -12699,6 +13283,47 @@
    "mode": "safe"
   },
   {
+   "en": "bad shutdown",
+   "zh": "异常关机",
+   "mode": "safe"
+  },
+  {
+   "en": "blue screen",
+   "zh": "蓝屏",
+   "mode": "safe"
+  },
+  {
+   "en": "configured on",
+   "zh": "配置于",
+   "mode": "safe"
+  },
+  {
+   "en": "d MMM HH:mm",
+   "zh": "M月d日 HH:mm",
+   "mode": "safe"
+  },
+  {
+   "en": "ddd d MMM, HH:mm",
+   "zh": "M月d日 HH:mm",
+   "mode": "safe"
+  },
+  {
+   "en": "disk error",
+   "zh": "磁盘错误",
+   "mode": "safe"
+  },
+  {
+   "en": "driver $($base.ShortDriver)",
+   "zh": "驱动 $($base.ShortDriver)",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "elevated >= 250 us",
+   "zh": "升高 >= 250 微秒",
+   "mode": "safe"
+  },
+  {
    "en": "fthsvc.dll was not found.",
    "zh": "未找到 fthsvc.dll。",
    "mode": "safe"
@@ -12706,6 +13331,16 @@
   {
    "en": "gameoverlayrenderer64.dll and Steam's Vulkan layer wrap every frame's Present() call; even if you never press Shift+Tab, the hook stays in the game's render path.",
    "zh": "gameoverlayrenderer64.dll 和 Steam 的 Vulkan 层会包裹每一帧的 Present() 调用；即使你从不按 Shift+Tab，该挂钩仍会留在游戏的渲染路径中。",
+   "mode": "safe"
+  },
+  {
+   "en": "hardware error",
+   "zh": "硬件错误",
+   "mode": "safe"
+  },
+  {
+   "en": "high >= 1000 us",
+   "zh": "偏高 >= 1000 微秒",
    "mode": "safe"
   },
   {
@@ -12745,9 +13380,42 @@
    "mode": "safe"
   },
   {
+   "en": "just now",
+   "zh": "刚刚",
+   "mode": "safe"
+  },
+  {
+   "en": "less than a second",
+   "zh": "不到一秒",
+   "mode": "safe"
+  },
+  {
+   "en": "low memory warning",
+   "zh": "内存不足警告",
+   "mode": "safe"
+  },
+  {
    "en": "mVolt+ is running in the background and polling GPU telemetry. To keep your undervolt or overclock applied at sign-in with zero background polling, enable 'Apply startup profile, then exit' in mVolt+ (Settings > General). If you want to use a custom fan curve too, switch Fan Curve Editor > Controller from 'mVolt' to 'GPU' (hardware fan curve) - otherwise mVolt+ won't let you enable 'Apply startup profile, then exit'.",
    "zh": "mVolt+ 正在后台运行并轮询 GPU 遥测。若希望在登录时应用降压或超频设置且完全不进行后台轮询，请在 mVolt+ 中启用「应用启动配置后退出」（设置 > 常规）。如果你想同时使用自定义风扇曲线，请把风扇曲线编辑器 > 控制器从「mVolt」切换为「GPU」（硬件风扇曲线）——否则 mVolt+ 不会允许你启用「应用启动配置后退出」。",
    "mode": "safe"
+  },
+  {
+   "en": "max Gen $ms",
+   "zh": "最高 Gen $ms",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "max NVMe wear $maxWear%",
+   "zh": "NVMe 最大磨损 $maxWear%",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "max temp $maxTemp C",
+   "zh": "最高温度 $maxTemp C",
+   "mode": "safe",
+   "raw": true
   },
   {
    "en": "no apps ticked",
@@ -12755,8 +13423,38 @@
    "mode": "safe"
   },
   {
+   "en": "no driver spikes >= 250 us",
+   "zh": "无 >= 250 us 的驱动峰值",
+   "mode": "safe"
+  },
+  {
+   "en": "no spikes >= 250 us",
+   "zh": "无 >= 250 微秒的尖峰",
+   "mode": "safe"
+  },
+  {
+   "en": "not found",
+   "zh": "未找到",
+   "mode": "safe"
+  },
+  {
+   "en": "not installed",
+   "zh": "未安装",
+   "mode": "safe"
+  },
+  {
    "en": "nvspcap64.dll sits on the game's Present() path; sensor polling, NVENC capture copies, temp disk writes and filter hooks cause 1% and 0.1% low spikes (worse with Desktop Capture on).",
    "zh": "nvspcap64.dll 位于游戏的 Present() 路径上；传感器轮询、NVENC 捕获复制、临时磁盘写入和滤镜挂钩会导致 1% 和 0.1% 最低帧出现尖峰（开启桌面捕获时更严重）。",
+   "mode": "safe"
+  },
+  {
+   "en": "or heavy NVMe wear",
+   "zh": "或 NVMe 磨损严重",
+   "mode": "safe"
+  },
+  {
+   "en": "or thermal warnings",
+   "zh": "或温度警告",
    "mode": "safe"
   },
   {
@@ -12791,6 +13489,11 @@
    "context": [
     "One\\s*=\\s*\"service\""
    ]
+  },
+  {
+   "en": "service error",
+   "zh": "服务错误",
+   "mode": "safe"
   },
   {
    "en": "services",
@@ -12847,6 +13550,23 @@
    "mode": "safe"
   },
   {
+   "en": "was closed",
+   "zh": "已关闭",
+   "mode": "safe"
+  },
+  {
+   "en": "worst driver spike was $($worstDr.Driver) ($([math]::Round($worstDr.MaxUs, 1)) us $($worstDr.Kind), $totalDrOver500 > 500 us)",
+   "zh": "最严重的驱动峰值是 $($worstDr.Driver)（$([math]::Round($worstDr.MaxUs, 1)) us $($worstDr.Kind)，$totalDrOver500 > 500 us）",
+   "mode": "safe",
+   "raw": true
+  },
+  {
+   "en": "worst spike was $($worstDr.Driver) ($([math]::Round($worstDr.MaxUs, 1)) us $($worstDr.Kind), $totalDrOver500 > 500 us)",
+   "zh": "最严重尖峰为 $($worstDr.Driver)（$([math]::Round($worstDr.MaxUs, 1)) 微秒 $($worstDr.Kind)，$totalDrOver500 > 500 微秒）",
+   "mode": "safe",
+   "raw": true
+  },
+  {
    "en": "x64 Windows only, needs restart",
    "zh": "仅限 x64 Windows，需要重启",
    "mode": "safe"
@@ -12857,25 +13577,14 @@
    "mode": "safe"
   },
   {
+   "en": "~same",
+   "zh": "~相同",
+   "mode": "safe"
+  },
+  {
    "en": "↻ Reapply",
    "zh": "↻ 重新应用",
    "mode": "safe"
-  },
-  {
-   "en": "ddd d MMM, HH:mm",
-   "zh": "M月d日 HH:mm",
-   "mode": "safe"
-  },
-  {
-   "en": "d MMM HH:mm",
-   "zh": "M月d日 HH:mm",
-   "mode": "safe"
-  },
-  {
-   "en": "  -  happened $($g.Count) times since $($g.First.ToString('d MMM HH:mm'))",
-   "zh": "  -  自 $($g.First.ToString('M月d日 HH:mm')) 起已发生 $($g.Count) 次",
-   "mode": "safe",
-   "raw": true
   }
  ]
 }

@@ -4,6 +4,8 @@
 
 1. **语法**：`tools/verify_build.ps1` 用 PowerShell parser 解析汉化后的脚本，必须 0 error；
 2. **覆盖率**：`tools/coverage.py --strict`，所有“应翻译”的展示字符串必须在 catalog 或 allowed 列表里；
+2b. **功能区门禁**：`tools/check_regions.py` 会扫描 PC 诊断（PC 健康/DPC/MSI）和 Windows 错误相关函数的全部字符串，
+   新增未翻译的界面文字会让构建失败；纯技术串/已由代码补丁处理的串在 `translations/regions-allowed.json` 里显式列出；
 3. **应用**：`tools/apply.py --strict`，context 锚点全部命中、占位符顺序正确、无重叠替换；
 4. **编译**：上游 `Build-ZeroHook.ps1` 用 Roslyn 编到 .NET Framework 4.8；
 5. **产物校验**：`tools/verify_build.ps1` 检查 exe 内嵌的 MainScript 与汉化脚本逐字符一致、ProductVersion 与 `$AppVersion` 一致；

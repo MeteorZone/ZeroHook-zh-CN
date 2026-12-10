@@ -54,6 +54,12 @@ jobs:
           python tools/coverage.py --extract build/extract.json --catalog translations/zh-CN.json --allowed translations/allowed-untranslated.json --out build/coverage.json --strict
           if ($LASTEXITCODE -ne 0) { throw "translation coverage is incomplete; update translations/zh-CN.json first" }
 
+      - name: Check diagnostics and error tab coverage
+        shell: pwsh
+        run: |
+          python tools/check_regions.py --source build/upstream-src/ZeroHook.ps1 --extract build/extract.json --catalog translations/zh-CN.json --allowed translations/allowed-untranslated.json --regions-allowed translations/regions-allowed.json --regions tools/regions.json --out build/regions-report.json
+          if ($LASTEXITCODE -ne 0) { throw "PC Diagnostics / Windows Errors gained untranslated text; update translations/zh-CN.json or translations/regions-allowed.json" }
+
       - name: Create CI build config
         shell: pwsh
         run: python tools/make_build_config.py --config config.json --out build/config-ci.json --fork-repo "${{ github.repository }}"

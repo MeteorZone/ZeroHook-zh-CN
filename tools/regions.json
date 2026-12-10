@@ -1,0 +1,42 @@
+{
+ "schemaVersion": 1,
+ "notes": "Functions whose user-visible strings must stay translated. Checked by tools/check_regions.py in CI.",
+ "regions": [
+  {
+   "name": "pc-health",
+   "functions": [
+    "Get-PcHealthCheckData",
+    "Format-PcHealthCheckText",
+    "Refresh-PcHealthCheckTab"
+   ]
+  },
+  {
+   "name": "pc-diag-dpc-msi",
+   "functions": [
+    "Get-MsiInterruptDevices",
+    "Get-MsiInterruptFindings",
+    "Format-MsiInterruptText",
+    "Refresh-MsiAffinityTab",
+    "Get-DpcDriverHint",
+    "Format-DpcDiagnosisSummary",
+    "Format-DpcBaselineComparison",
+    "Update-DpcBaselineUi",
+    "Update-DpcReportDisplay"
+   ]
+  },
+  {
+   "name": "windows-errors",
+   "functions": [
+    "ConvertTo-ProblemEvent",
+    "Get-RecentProblemEvents",
+    "Group-ProblemEvents",
+    "Format-ProblemEventsText",
+    "Get-ProblemEventsReportLines",
+    "Initialize-WindowsErrorsTab",
+    "Refresh-WindowsErrorsTab",
+    "Format-RelativeTime",
+    "Format-RunDuration"
+   ]
+  }
+ ]
+}

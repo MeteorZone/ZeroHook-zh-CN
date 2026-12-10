@@ -35,6 +35,10 @@ try {
     & $Python "tools/coverage.py" --extract "build/extract.json" --catalog "translations/zh-CN.json" --allowed "translations/allowed-untranslated.json" --out "build/coverage.json" --strict
     if ($LASTEXITCODE -ne 0) { throw "coverage check failed: translate the missing strings first (see build/coverage.json)" }
 
+    Write-Host "== checking diagnostics/error tab coverage =="
+    & $Python "tools/check_regions.py" --source "build/upstream-src/ZeroHook.ps1" --extract "build/extract.json" --catalog "translations/zh-CN.json" --allowed "translations/allowed-untranslated.json" --regions-allowed "translations/regions-allowed.json" --regions "tools/regions.json" --out "build/regions-report.json"
+    if ($LASTEXITCODE -ne 0) { throw "diagnostics/error tab coverage failed: translate the new strings or add them to translations/regions-allowed.json" }
+
     Write-Host "== applying translations =="
     & $Python "tools/apply.py" --source "build/upstream-src/ZeroHook.ps1" --extract "build/extract.json" --catalog "translations/zh-CN.json" --config "config.json" --out "build/ZeroHook.zh.ps1" --report "build/apply-report.json" --strict
     if ($LASTEXITCODE -ne 0) { throw "apply failed" }
