@@ -1,0 +1,10 @@
+# build outputs
+build/
+dist/
+out/
+*.pyc
+__pycache__/
+.venv/
+venv/
+# local tool outputs
+*.log

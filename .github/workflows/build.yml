@@ -1,0 +1,124 @@
+name: Build Chinese release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Upstream tag to build (leave empty for latest)"
+        required: false
+        default: ""
+      publish:
+        description: "Create a draft GitHub release (true/false)"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch upstream source
+        id: fetch
+        shell: pwsh
+        run: |
+          $tag = "${{ inputs.tag }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) { $tag = "latest" }
+          $out = & python tools/fetch_upstream.py --tag $tag --out build/upstream-src --print-tag 2>&1
+          $out | Write-Host
+          $resolved = @($out | Where-Object { "$_" -match '^v?\d+\.\d+\.\d+' })[-1]
+          if (-not $resolved) { throw "could not resolve upstream tag" }
+          "tag=$resolved" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Extract strings
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File tools/extract.ps1 -SourcePath build/upstream-src/ZeroHook.ps1 -OutPath build/extract.json
+
+      - name: Check translation coverage
+        shell: pwsh
+        run: |
+          python tools/coverage.py --extract build/extract.json --catalog translations/zh-CN.json --allowed translations/allowed-untranslated.json --out build/coverage.json --strict
+          if ($LASTEXITCODE -ne 0) { throw "translation coverage is incomplete; update translations/zh-CN.json first" }
+
+      - name: Create CI build config
+        shell: pwsh
+        run: python tools/make_build_config.py --config config.json --out build/config-ci.json --fork-repo "${{ github.repository }}"
+
+      - name: Apply translations
+        shell: pwsh
+        run: |
+          python tools/apply.py --source build/upstream-src/ZeroHook.ps1 --extract build/extract.json --catalog translations/zh-CN.json --config build/config-ci.json --out build/ZeroHook.zh.ps1 --report build/apply-report.json --strict
+          if ($LASTEXITCODE -ne 0) { throw "apply failed" }
+
+      - name: Prepare build tree
+        shell: pwsh
+        run: python tools/prepare_source.py --upstream-dir build/upstream-src --translated-script build/ZeroHook.zh.ps1 --out-dir build/build-src
+
+      - name: Compile ZeroHook.exe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          & "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File build/build-src/Build-ZeroHook.ps1 -OutputFile "$PWD/dist/ZeroHook.exe"
+          if ($LASTEXITCODE -ne 0) { throw "compile failed" }
+
+      - name: Verify binary
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File tools/verify_build.ps1 -ScriptPath build/ZeroHook.zh.ps1 -ExePath dist/ZeroHook.exe
+
+      - name: Write checksums
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash dist/ZeroHook.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $line = $h + "  ZeroHook.exe" + [char]10
+          [System.IO.File]::WriteAllText("dist/SHA256SUMS.txt", $line, (New-Object System.Text.UTF8Encoding($false)))
+          Write-Host "SHA256 $h"
+
+      - name: Collect corresponding source
+        shell: pwsh
+        run: |
+          Copy-Item translations -Destination build/build-src/translations -Recurse -Force
+          Copy-Item LICENSE, NOTICE, README.md -Destination build/build-src -Force
+          Compress-Archive -Path build/build-src/* -DestinationPath dist/ZeroHook-zh-CN-source.zip -Force
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZeroHook-zh-CN-${{ steps.fetch.outputs.tag }}
+          path: |
+            dist/ZeroHook.exe
+            dist/SHA256SUMS.txt
+            dist/ZeroHook-zh-CN-source.zip
+
+      - name: Create draft release
+        if: ${{ inputs.publish == 'true' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.fetch.outputs.tag }}
+          name: ${{ steps.fetch.outputs.tag }} 简体中文社区版
+          draft: true
+          prerelease: false
+          body: |
+            ZeroHook ${{ steps.fetch.outputs.tag }} 的简体中文社区构建（非官方）。
+
+            - 基于上游 tag ${{ steps.fetch.outputs.tag }} 的源码构建，仅汉化界面文本
+            - 上游发布说明：https://github.com/GS-ZeroHook/ZeroHook/releases/tag/${{ steps.fetch.outputs.tag }}
+            - 本构建未签名；如出现 SmartScreen 或杀软提示请自行判断
+            - 对应源码：ZeroHook-zh-CN-source.zip（GPL-3.0）
+          files: |
+            dist/ZeroHook.exe
+            dist/SHA256SUMS.txt
+            dist/ZeroHook-zh-CN-source.zip

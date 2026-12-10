@@ -1,0 +1,123 @@
+name: Watch upstream releases
+
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+env:
+  PYTHONIOENCODING: utf-8
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  watch:
+    runs-on: windows-latest
+    env:
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch latest upstream source
+        id: fetch
+        shell: pwsh
+        run: |
+          $out = & python tools/fetch_upstream.py --tag latest --out build/upstream-src --print-tag 2>&1
+          $out | Write-Host
+          $resolved = @($out | Where-Object { "$_" -match '^v?\d+\.\d+\.\d+' })[-1]
+          if (-not $resolved) { throw "could not resolve latest upstream tag" }
+          "tag=$resolved" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Stop if this tag is already released or handled
+        id: gate
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.fetch.outputs.tag }}"
+          $existing = git tag --list $tag
+          if ($existing) { Write-Host "tag $tag already exists in this repo"; "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8; exit 0 }
+          $openPr = gh pr list --state open --search "in:title upstream $tag" --json number --jq "length"
+          if ($openPr -ne "0") { Write-Host "an open pull request for $tag already exists"; "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8; exit 0 }
+          "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Extract strings
+        if: steps.gate.outputs.skip == 'false'
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File tools/extract.ps1 -SourcePath build/upstream-src/ZeroHook.ps1 -OutPath build/extract.json
+
+      - name: Check coverage
+        if: steps.gate.outputs.skip == 'false'
+        shell: pwsh
+        run: python tools/coverage.py --extract build/extract.json --catalog translations/zh-CN.json --allowed translations/allowed-untranslated.json --out build/coverage.json
+
+      - name: Try auto-translate missing strings
+        if: steps.gate.outputs.skip == 'false' && env.DEEPSEEK_API_KEY != ''
+        shell: pwsh
+        run: |
+          python tools/translate_new.py --coverage build/coverage.json --catalog translations/zh-CN.json
+          $code = $LASTEXITCODE
+          Write-Host "translate exit code: $code"
+          if ($code -eq 2) { Write-Host "no API key configured, continuing without auto-translation" }
+          if ($code -eq 3) { Write-Host "some strings could not be auto-translated (see log)" }
+
+      - name: Re-check coverage after auto translation
+        if: steps.gate.outputs.skip == 'false'
+        shell: pwsh
+        run: python tools/coverage.py --extract build/extract.json --catalog translations/zh-CN.json --allowed translations/allowed-untranslated.json --out build/coverage.json
+
+      - name: Summarize coverage
+        if: steps.gate.outputs.skip == 'false'
+        id: summary
+        shell: pwsh
+        run: |
+          $cov = Get-Content build/coverage.json -Raw | ConvertFrom-Json
+          $body = "Upstream tag: " + "${{ steps.fetch.outputs.tag }}"
+          $body += [char]10 + "Required strings still missing: PS " + $cov.stats.requiredPsMissing + ", XAML " + $cov.stats.requiredXamlMissing
+          $body += [char]10 + "Optional (patch notes) missing: " + $cov.stats.optionalMissing
+          $body += [char]10 + "Catalog entries: " + $cov.stats.translatedEntries
+          "missing=$($cov.stats.requiredPsMissing + $cov.stats.requiredXamlMissing)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          [System.IO.File]::WriteAllText("build/summary.txt", $body, (New-Object System.Text.UTF8Encoding($false)))
+          Write-Host $body
+
+      - name: Open pull request with updated translations
+        if: steps.gate.outputs.skip == 'false' && steps.summary.outputs.missing == '0'
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.fetch.outputs.tag }}"
+          $branch = "auto/upstream-" + $tag
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python tools/set_meta.py --tag $tag
+          git checkout -B $branch
+          git add translations/zh-CN.json
+          $changed = @(git diff --cached --name-only)
+          if ($changed.Count -gt 0) {
+            git commit -m "translations: sync with upstream $tag"
+            git push -u origin $branch --force
+            $summary = Get-Content build/summary.txt -Raw
+            gh pr create --title "Sync translations with upstream $tag" --body $summary --base main --head $branch
+          } else {
+            Write-Host "no catalog changes to commit"
+          }
+
+      - name: Open issue when strings still need translation
+        if: steps.gate.outputs.skip == 'false' && steps.summary.outputs.missing != '0'
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.fetch.outputs.tag }}"
+          $summary = Get-Content build/summary.txt -Raw
+          $title = "Upstream $tag needs translation"
+          $existing = gh issue list --state open --search "in:title $title" --json number --jq "length"
+          if ($existing -ne "0") { Write-Host "issue already open"; exit 0 }
+          gh issue create --title $title --body $summary

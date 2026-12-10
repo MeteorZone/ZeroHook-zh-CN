@@ -1,0 +1,29 @@
+ZeroHook 简体中文社区版 (ZeroHook zh-CN community build)
+============================================================
+
+This repository contains a community Simplified Chinese localization of ZeroHook.
+
+Upstream project
+----------------
+ZeroHook
+Copyright (C) 2026 GS-ZeroHook and contributors
+https://github.com/GS-ZeroHook/ZeroHook
+Licensed under the GNU General Public License, version 3 (GPL-3.0-only).
+
+What this repository changes
+----------------------------
+The build process downloads the upstream source of a tagged release, replaces user-visible
+English UI strings with Simplified Chinese according to translations/zh-CN.json, optionally
+patches the update repository URL to point at this fork (config.json "forkRepo"), and compiles
+a single ZeroHook.exe with the upstream build script and launcher.
+
+No functional logic is changed: only string literals and XAML attribute/text values are
+rewritten, plus the one update-repository constant if configured.
+
+This is an unofficial community build. It is not produced, endorsed, or supported by
+GS-ZeroHook. All upstream copyright notices and the GPL-3.0 license remain in effect.
+Corresponding source code for every binary release is provided with the release
+(ZeroHook-zh-CN-source.zip) and can be rebuilt from this repository.
+
+Trademarks and product names (ZeroHook, Steam, NVIDIA, AMD, Microsoft, etc.) belong to
+their respective owners and are used descriptively only.
